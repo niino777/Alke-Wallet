@@ -9,7 +9,11 @@ Alke Wallet es la maqueta funcional de una billetera digital, diseñada para ofr
 
 ## Demostración en Vivo
 Prueba la funcionalidad del proyecto aquí:
-**[Ver Alke Wallet en GitHub Pages](https://github.com/niino777/Alke-Wallet.git/)**
+**[Ver Alke Wallet en GitHub Pages](https://niino777.github.io/Alke-Wallet/)**
+
+ Dato mock de credenciales de prueba en login:
+   * Correo: `usuario@alkewallet.com`
+   * Contraseña: `alke1234`
 
 ### Características Principales
 El proyecto simula el flujo completo de un usuario dentro de una aplicación financiera:
