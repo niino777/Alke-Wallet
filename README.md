@@ -7,12 +7,14 @@ Proyecto Front-end correspondiente al Módulo 2 de Bootcamp Front end.
 
 Alke Wallet es la maqueta funcional de una billetera digital, diseñada para ofrecer a los usuarios una interfaz segura, moderna y fácil de utilizar para la administración de sus activos financieros.
 
+Alojado en https://github.com/niino777/Alke-Wallet  
+
 ## Demostración en Vivo
 Prueba la funcionalidad del proyecto aquí:
 **[Ver Alke Wallet en GitHub Pages](https://niino777.github.io/Alke-Wallet/)**
 
  Dato mock de credenciales de prueba en login:
-   * Correo: `usuario@alkewallet.com`
+   * Correo: usuario@alkewallet.com`
    * Contraseña: `alke1234`
 
 ### Características Principales
