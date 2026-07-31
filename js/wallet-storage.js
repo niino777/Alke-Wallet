@@ -1,6 +1,6 @@
 const BALANCE_KEY = "alkewallet_balance";
 const TRANSACTIONS_KEY = "alkewallet_transactions";
-const DEFAULT_BALANCE = 482300;
+const DEFAULT_BALANCE = 1482300;
 
 // Historial de ejemplo Mock data.
 const SEED_TRANSACTIONS = [
