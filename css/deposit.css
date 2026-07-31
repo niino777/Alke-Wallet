@@ -1,0 +1,32 @@
+.deposit-section {
+  text-align: center;
+}
+
+#current-balance {
+  transition: color 0.3s ease;
+}
+
+#current-balance.balance-flash {
+  color: var(--color-mint);
+}
+
+.deposit-form legend {
+  font-size: 1.25rem;
+  margin-bottom: var(--spacing-md);
+  text-align: left;
+}
+
+.deposit-message {
+  margin-top: var(--spacing-md);
+  font-size: 0.875rem;
+  font-weight: 600;
+  min-height: 1.25rem;
+}
+
+.deposit-message.success {
+  color: var(--color-mint);
+}
+
+.deposit-message.error {
+  color: var(--color-danger);
+}

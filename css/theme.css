@@ -1,0 +1,350 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --color-navy: #1E293B;
+  --color-mint: #10B981;
+  --color-mint-light: #34D399;
+  --color-sky: #38BDF8;
+  --color-bg: #F1F5F9;
+  --color-white: #FFFFFF;
+  --color-danger: #EF4444;
+  --color-text: #1E293B;
+  --color-text-muted: #64748B;
+  --color-border: #E2E8F0;
+
+  --font-base: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius: 10px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-base);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+legend {
+  font-weight: 600;
+  color: var(--color-navy);
+}
+
+h1 {
+  font-size: 1.75rem;
+  margin-bottom: var(--spacing-md);
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+a {
+  color: var(--color-sky);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Navegación superior: fila con volver al menú + logo del banco, y fila con
+   enlaces a las 4 pantallas */
+.wallet-nav {
+  background-color: var(--color-navy);
+}
+
+.wallet-nav-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px var(--spacing-md) 8px;
+}
+
+.wallet-nav-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px 8px 8px;
+  color: var(--color-white);
+  border-radius: 999px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  animation: wallet-nav-back-nudge 2.4s ease-in-out infinite;
+}
+
+.wallet-nav-back i {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.wallet-nav-back-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.wallet-nav-back:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: var(--color-mint-light);
+  text-decoration: none;
+  animation-play-state: paused;
+  transform: translateX(-3px);
+}
+
+@keyframes wallet-nav-back-nudge {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(-4px);
+  }
+}
+
+.wallet-nav-logo {
+  height: 54px;
+  width: auto;
+}
+
+/* Bloque exclusivo del dashboard: saludo a la izquierda, logo +
+   cerrar sesión a la derecha (**Hay que incorporarlo en las otras pantallas posteriormentes). */
+.wallet-nav-greeting {
+  display: flex;
+  flex-direction: column;
+}
+
+.wallet-nav-greeting-hello {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.wallet-nav-greeting-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-white);
+}
+
+.wallet-nav-account {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.wallet-nav-logout {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.wallet-nav-logout:hover {
+  color: var(--color-mint-light);
+  text-decoration: none;
+}
+
+.wallet-nav-links {
+  display: flex;
+  list-style: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.wallet-nav-links li {
+  flex: 1;
+}
+
+.wallet-nav-link {
+  display: block;
+  text-align: center;
+  padding: 10px var(--spacing-sm);
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.wallet-nav-link:hover {
+  color: var(--color-white);
+  text-decoration: none;
+}
+
+.wallet-nav-link.active {
+  color: var(--color-mint-light);
+  font-weight: 600;
+}
+
+/* Fila de transacción: mismo componente en el dashboard y en el
+   historial completo, para que ambas pantallas luzcan idénticas. */
+.transactions-list {
+  list-style: none;
+}
+
+.transactions-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.transactions-list li:last-child {
+  border-bottom: none;
+}
+
+.transaction-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+.transaction-icon-in {
+  background-color: rgba(16, 185, 129, 0.12);
+  color: var(--color-mint);
+}
+
+.transaction-icon-out {
+  background-color: rgba(239, 68, 68, 0.12);
+  color: var(--color-danger);
+}
+
+.transaction-info {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.transaction-type {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-navy);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.transaction-date {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.transaction-amount {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 1rem;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.transaction-amount.positive {
+  color: var(--color-mint);
+}
+
+.transaction-amount.negative {
+  color: var(--color-danger);
+}
+
+/* Botones: una sola familia de estilos para toda la app */
+.wallet-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: var(--radius);
+  font-family: var(--font-base);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.wallet-btn--primary {
+  background-color: var(--color-mint);
+  color: var(--color-white);
+}
+
+.wallet-btn--primary:hover {
+  background-color: var(--color-mint-light);
+}
+
+.wallet-btn--secondary {
+  background-color: transparent;
+  color: var(--color-navy);
+  border: 1px solid var(--color-border);
+}
+
+.wallet-btn--secondary:hover {
+  background-color: var(--color-bg);
+}
+
+/* Inputs: mismo look en todos los formularios */
+.wallet-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-family: var(--font-base);
+  font-size: 1rem;
+}
+
+.wallet-input:focus {
+  outline: none;
+  border-color: var(--color-mint);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+}
+
+main {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: var(--spacing-lg) var(--spacing-md);
+}
+
+section {
+  background-color: var(--color-white);
+  border-radius: var(--radius);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+}
+
+.form-group {
+  margin-bottom: var(--spacing-md);
+}
+
+label {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  margin-bottom: 4px;
+}
+
+fieldset {
+  border: none;
+}
+
+.balance-amount {
+  font-size: 2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-navy);
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: var(--spacing-md);
+  }
+}

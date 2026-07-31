@@ -1,0 +1,78 @@
+.contacts-list {
+  list-style: none;
+  margin: var(--spacing-sm) 0 var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.contacts-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  cursor: pointer;
+  border-bottom: 1px solid var(--color-border);
+  transition: background-color 0.2s ease;
+}
+
+.contacts-list li:last-child {
+  border-bottom: none;
+}
+
+.contacts-list li:hover {
+  background-color: var(--color-bg);
+}
+
+.contacts-list li.selected {
+  background-color: var(--color-mint);
+  color: var(--color-white);
+  font-weight: 600;
+}
+
+.contact-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.contact-alias {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.contacts-list li.selected .contact-alias {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+#add-contact-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.contacts-section {
+  margin-bottom: var(--spacing-md);
+}
+
+#recipient {
+  background-color: var(--color-bg);
+  cursor: not-allowed;
+}
+
+.send-message {
+  margin-top: var(--spacing-md);
+  font-size: 0.875rem;
+  font-weight: 600;
+  min-height: 1.25rem;
+  text-align: center;
+}
+
+.send-message.success {
+  color: var(--color-mint);
+}
+
+.send-message.error {
+  color: var(--color-danger);
+}

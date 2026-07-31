@@ -1,0 +1,17 @@
+.transactions-section {
+  text-align: center;
+}
+
+.transactions-section .transactions-list {
+  text-align: left;
+}
+
+/* Se aplica recurso semantico "&nbsp" para reservar el espacio del mensaje siempre 
+ para que aparecer/desaparecer nunca mueva la lista de transacciones. */
+.transactions-status {
+  font-size: 0.875rem;
+  color: var(--color-mint);
+  font-weight: 600;
+  min-height: 1.25rem;
+  margin: 4px 0 var(--spacing-md);
+}

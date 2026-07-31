@@ -1,0 +1,217 @@
+.balance-section {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.dashboard-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  margin-bottom: var(--spacing-sm);
+}
+
+/* Es una card reutilizada en saldo, ingresos y gastos */
+.wallet-card {
+  background-color: var(--color-white);
+  border-radius: var(--radius);
+  padding: var(--spacing-md);
+  height: 100%;
+  box-shadow: 0 1px 2px rgba(30, 41, 59, 0.06);
+}
+
+.wallet-card-main {
+  background-color: var(--color-navy);
+  text-align: center;
+  padding: var(--spacing-lg) var(--spacing-md);
+}
+
+.wallet-card-icon {
+  font-size: 1.5rem;
+  color: var(--color-mint-light);
+  margin-bottom: 4px;
+}
+
+.wallet-card-main .wallet-card-label {
+  color: var(--color-white);
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: var(--spacing-sm);
+}
+
+.wallet-card-main .balance-amount {
+  color: var(--color-white);
+  font-size: 2.25rem;
+}
+
+.wallet-card-label {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-bottom: 4px;
+  text-align: center;
+}
+
+.summary-amount {
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  display: block;
+}
+
+.summary-amount.positive {
+  color: var(--color-mint);
+}
+
+.summary-amount.negative {
+  color: var(--color-danger);
+}
+
+/* Acciones rápidas compuesta de tarjetas grandes y táctiles 
+// en vez de enlaces de texto */
+.quick-actions {
+  padding-bottom: var(--spacing-md);
+}
+
+.action-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+  padding: var(--spacing-md) var(--spacing-sm);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-navy);
+  box-shadow: 0 1px 2px rgba(30, 41, 59, 0.06);
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.action-card:hover {
+  border-color: var(--color-mint);
+  box-shadow: 0 4px 10px rgba(16, 185, 129, 0.18);
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+.action-card--pressed {
+  transform: scale(0.94);
+  opacity: 0.85;
+}
+
+.action-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: rgba(16, 185, 129, 0.12);
+  color: var(--color-mint);
+  font-size: 1.35rem;
+  margin-bottom: 6px;
+}
+
+.action-card-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--color-navy);
+}
+
+.action-card-subtitle {
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 400px) {
+  .action-card-title {
+    font-size: 0.8rem;
+  }
+
+  .action-card-subtitle {
+    display: none;
+  }
+}
+
+/* Card "Pago QR": misma familia visual, pero apagada y no clickeable
+   como una acción real todavía porque es un adelanto de una próximas entregas). */
+.action-card--soon {
+  width: 100%;
+  border-style: dashed;
+  background-color: var(--color-bg);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font-family: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.action-card--soon .action-card-icon {
+  background-color: rgba(100, 116, 139, 0.12);
+  color: var(--color-text-muted);
+}
+
+.action-card--soon:hover {
+  border-color: var(--color-sky);
+  box-shadow: 0 4px 10px rgba(56, 189, 248, 0.18);
+}
+
+.quick-actions-status {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--color-sky);
+  font-weight: 600;
+  min-height: 1.1rem;
+  margin-top: var(--spacing-sm);
+}
+
+/* Gastos por categoría: mini gráfico de barras con datos de ejemplo,
+   pensado como base para conectar datos reales en back end. */
+.spending-chart {
+  background-color: var(--color-white);
+  border-radius: var(--radius);
+  padding: var(--spacing-md);
+  box-shadow: 0 1px 2px rgba(30, 41, 59, 0.06);
+  margin-bottom: var(--spacing-md);
+}
+
+.spending-bars {
+  list-style: none;
+}
+
+.spending-bars li+li {
+  margin-top: var(--spacing-sm);
+}
+
+.spending-bar-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.8rem;
+  margin-bottom: 4px;
+}
+
+.spending-bar-label strong {
+  color: var(--color-navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.spending-bar-track {
+  background-color: var(--color-bg);
+  border-radius: 999px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.spending-bar-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-mint), var(--color-sky));
+  transition: width 0.8s ease;
+}

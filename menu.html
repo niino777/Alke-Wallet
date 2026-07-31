@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alke Wallet - Dashboard</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/menu.css">
+</head>
+
+<body>
+
+  <nav class="wallet-nav">
+    <div class="wallet-nav-top">
+      <div class="wallet-nav-greeting">
+        <span class="wallet-nav-greeting-hello">Hola, bienvenido</span>
+        <span class="wallet-nav-greeting-name">@francisco.wallet</span>
+      </div>
+      <div class="wallet-nav-account">
+        <img src="img/logo-navbar.png" alt="Alke Wallet" class="wallet-nav-logo">
+        <a href="index.html" class="wallet-nav-logout">
+          Cerrar sesión <i class="bi bi-box-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+    <ul class="wallet-nav-links">
+      <li><a href="deposit.html" class="wallet-nav-link">Depositar</a></li>
+      <li><a href="sendmoney.html" class="wallet-nav-link">Enviar</a></li>
+      <li><a href="transactions.html" class="wallet-nav-link">Movimientos</a></li>
+    </ul>
+  </nav>
+
+  <main class="menu-main">
+
+    <section class="balance-section">
+      <div class="row g-3">
+        <div class="col-12">
+          <div class="wallet-card wallet-card-main">
+            <p class="wallet-card-icon"><i class="bi bi-wallet2"></i></p>
+            <p class="wallet-card-label">Saldo disponible</p>
+            <p class="balance-amount" id="menu-balance">$1.482.300</p>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="wallet-card">
+            <p class="wallet-card-label">Ingresos del mes</p>
+            <p class="summary-amount positive">+$500.000</p>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="wallet-card">
+            <p class="wallet-card-label">Gastos del mes</p>
+            <p class="summary-amount negative">-$20.500</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-actions">
+      <h2>Acciones rápidas</h2>
+      <div class="row g-2">
+        <div class="col-6">
+          <a href="deposit.html" class="action-card">
+            <span class="action-card-icon"><i class="bi bi-arrow-up-circle"></i></span>
+            <span class="action-card-title">Depositar</span>
+            <span class="action-card-subtitle">Agregar dinero</span>
+          </a>
+        </div>
+        <div class="col-6">
+          <a href="sendmoney.html" class="action-card">
+            <span class="action-card-icon"><i class="bi bi-send"></i></span>
+            <span class="action-card-title">Enviar</span>
+            <span class="action-card-subtitle">Transferir saldo</span>
+          </a>
+        </div>
+        <div class="col-6">
+          <a href="transactions.html" class="action-card">
+            <span class="action-card-icon"><i class="bi bi-clock-history"></i></span>
+            <span class="action-card-title">Movimientos</span>
+            <span class="action-card-subtitle">Ver historial</span>
+          </a>
+        </div>
+        <div class="col-6">
+          <button type="button" class="action-card action-card--soon" id="qr-action">
+            <span class="action-card-icon"><i class="bi bi-qr-code-scan"></i></span>
+            <span class="action-card-title">Pago QR</span>
+            <span class="action-card-subtitle">Próximamente</span>
+          </button>
+        </div>
+      </div>
+      <p class="quick-actions-status" id="qr-status">&nbsp;</p>
+    </section>
+
+    <section class="spending-chart">
+      <h2>Gastos por categoría</h2>
+      <ul class="spending-bars">
+        <li>
+          <div class="spending-bar-label"><span>Comida</span><strong>$45.000</strong></div>
+          <div class="spending-bar-track">
+            <div class="spending-bar-fill" data-width="70"></div>
+          </div>
+        </li>
+        <li>
+          <div class="spending-bar-label"><span>Transporte</span><strong>$18.000</strong></div>
+          <div class="spending-bar-track">
+            <div class="spending-bar-fill" data-width="30"></div>
+          </div>
+        </li>
+        <li>
+          <div class="spending-bar-label"><span>Entretenimiento</span><strong>$12.500</strong></div>
+          <div class="spending-bar-track">
+            <div class="spending-bar-fill" data-width="20"></div>
+          </div>
+        </li>
+        <li>
+          <div class="spending-bar-label"><span>Otros</span><strong>$8.000</strong></div>
+          <div class="spending-bar-track">
+            <div class="spending-bar-fill" data-width="12"></div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="recent-transactions">
+      <h2>Últimos movimientos</h2>
+      <ul class="transactions-list" id="menu-transactions-list"></ul>
+    </section>
+
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/wallet-storage.js"></script>
+  <script>
+    // Al cargar la página, mostramos el saldo real guardado y los últimos 3 movimientos del historial.
+    document.getElementById("menu-balance").textContent = formatBalance(getBalance());
+    const recentTransactions = getTransactions().slice(0, 3);
+    renderTransactionsList(document.getElementById("menu-transactions-list"), recentTransactions);
+  </script>
+  <script src="js/menu-animations.js"></script>
+</body>
+
+</html>
